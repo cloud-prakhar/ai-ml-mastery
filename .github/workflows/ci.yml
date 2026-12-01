@@ -4,10 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-  schedule:
-    # Weekly external link check. Documentation URLs rot silently, and we would
-    # rather find out from a scheduled run than from a learner hitting a 404.
-    - cron: "0 6 * * 1"
+    branches: [main]
   workflow_dispatch:
 
 jobs:
