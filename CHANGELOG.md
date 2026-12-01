@@ -9,6 +9,12 @@ This repository versions **content**, not software, so releases are milestones r
 
 ## [Unreleased]
 
+### Fixed — short outages failed the external link check
+- A manual CI run failed because one working site was briefly unreachable: `scripts/check_links.py` retried after only 2
+  seconds. After checking every link, it now waits 60 seconds and retries only the connection errors, one at a time. A
+  link that still cannot connect fails. Missing pages (such as 404) and invalid URLs still fail and are not retried.
+- `tests/test_check_links.py` covers the retries and how each kind of failure is classified, without using the network.
+
 ### Changed — Python 3.14 and 3.15, and the latest dependencies
 - **Python 3.14 is now the minimum**; CI tests 3.14 and 3.15. Support for 3.10–3.13 is dropped: 3.10 is end-of-life,
   and current NumPy and SciPy need 3.12 or newer. **Rebuild your `.venv`.**

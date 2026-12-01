@@ -64,6 +64,11 @@ REQUEST_TIMEOUT_SECONDS = 25
 CONNECTION_ATTEMPTS = 2  # one retry, so a brief network failure is not a dead link
 RETRY_DELAY_SECONDS = 2
 
+# A host can be unreachable for longer than that. After every link has been checked, wait,
+# then retry only the connection errors, one at a time. A link that still cannot connect fails.
+SECOND_PASS_DELAY_SECONDS = 60
+CONNECTION_ERROR_PREFIX = "ERROR: "
+
 
 def markdown_files() -> list[Path]:
     """Return every Markdown file worth checking, excluding caches and templates."""
@@ -137,9 +142,10 @@ def collect_links() -> tuple[list[tuple[Path, str, str]], set[str], int]:
 def check_url(url: str) -> tuple[str, int | str]:
     """Fetch a URL and return its status code, or a string describing the failure.
 
-    Connection errors are retried once. An HTTP status is a real answer, so it is not.
+    Connection errors are retried once. An HTTP status is a real answer, so it is not,
+    and neither is an invalid URL.
     """
-    status: int | str = "ERROR: not attempted"
+    status: int | str = f"{CONNECTION_ERROR_PREFIX}not attempted"
     for attempt in range(CONNECTION_ATTEMPTS):
         if attempt:
             time.sleep(RETRY_DELAY_SECONDS)
@@ -152,9 +158,31 @@ def check_url(url: str) -> tuple[str, int | str]:
         except http.client.RemoteDisconnected:
             # Must come before OSError: RemoteDisconnected is a subclass of it.
             status = CLOSED_WITHOUT_RESPONSE
-        except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
-            status = f"ERROR: {type(exc).__name__}"
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            status = f"{CONNECTION_ERROR_PREFIX}{type(exc).__name__}"
+        except ValueError as exc:
+            return url, f"INVALID URL: {type(exc).__name__}"
     return url, status
+
+
+def is_connection_error(status: int | str) -> bool:
+    """Return True if no connection was made, so a later attempt could succeed."""
+    return isinstance(status, str) and status.startswith(CONNECTION_ERROR_PREFIX)
+
+
+def retry_connection_errors(results: dict[str, int | str]) -> None:
+    """Wait, then check each URL with a connection error again, updating ``results``."""
+    unreachable = [url for url, status in results.items() if is_connection_error(status)]
+    if not unreachable:
+        return
+
+    print(f"  Could not connect to {len(unreachable)} - waiting {SECOND_PASS_DELAY_SECONDS}s to retry:")
+    time.sleep(SECOND_PASS_DELAY_SECONDS)
+    for url in unreachable:
+        first = results[url]
+        results[url] = check_url(url)[1]
+        print(f"    {first} -> {results[url]}  {url}")
+    print()
 
 
 def check_external(urls: set[str]) -> int:
@@ -165,13 +193,17 @@ def check_external(urls: set[str]) -> int:
     blocked: list[tuple[str, int | str]] = []
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-        for url, status in pool.map(check_url, sorted(urls)):
-            if isinstance(status, int) and 200 <= status < 400:
-                continue
-            if status in SOFT_FAIL_CODES or status == CLOSED_WITHOUT_RESPONSE:
-                blocked.append((url, status))
-            else:
-                dead.append((url, status))
+        results = dict(pool.map(check_url, sorted(urls)))
+
+    retry_connection_errors(results)
+
+    for url, status in results.items():
+        if isinstance(status, int) and 200 <= status < 400:
+            continue
+        if status in SOFT_FAIL_CODES or status == CLOSED_WITHOUT_RESPONSE:
+            blocked.append((url, status))
+        else:
+            dead.append((url, status))
 
     if blocked:
         print(f"  Rate-limited or possibly bot-blocked ({len(blocked)}) - check these by hand:")

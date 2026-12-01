@@ -28,6 +28,8 @@ Declared in [`pyproject.toml`](../pyproject.toml):
 | File | Covers |
 | --- | --- |
 | `test_hello_ai.py` | Module 00 lab: seeding, reproducibility, validation, plot output |
+| `test_sample_datasets.py` | Sample datasets: reproducibility and documented faults |
+| `test_check_links.py` | External link checker: retries and how each failure is classified (no network) |
 
 ---
 
