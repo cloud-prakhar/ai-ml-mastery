@@ -1,0 +1,5 @@
+# Versions match the repository's requirements.txt; a test checks this.
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.9.1
+pytest==9.2.0

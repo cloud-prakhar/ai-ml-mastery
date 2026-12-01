@@ -13,7 +13,7 @@ The honest state of this repository. Updated with **every** content change.
 | Category | ✅ | 🚧 | 📋 | Total |
 | --- | --- | --- | --- | --- |
 | Curriculum modules | 11 | 0 | 32 | 43 |
-| Projects | 0 | 0 | 40 | 40 |
+| Projects | 1 | 0 | 39 | 40 |
 | Root documents | 17 | 0 | 0 | 17 |
 | Templates | 3 | 0 | 0 | 3 |
 | Sample datasets | 4 | 0 | 0 | 4 |
@@ -106,7 +106,12 @@ Module notes below record the versions used when each module was written. Curren
 | [05 Machine Learning](05-machine-learning/README.md) | ✅ **Complete: all 10 topics authored and verified**, plus a 66-question quiz with explained answers and 4 assignments. Every example executed by CI and checked identical under a generic CPU math kernel. |
 | [06 Feature Engineering](06-feature-engineering/README.md) | ✅ **Complete: all 7 topics authored and verified**, plus a 68-question quiz with explained answers and 4 assignments. Every example executed by CI; all 9 Mermaid diagrams rendered with mermaid-cli. |
 | [07 Model Evaluation](07-model-evaluation/README.md) | ✅ **Complete: all 8 topics authored and verified**, plus a 70-question quiz with explained answers and 4 assignments. Every example executed by CI; all 11 Mermaid diagrams rendered with mermaid-cli. Every metric section includes "when this metric misleads". |
-| Beginner projects B1–B10 | 📋 |
+| [B1 House-price prediction](projects/beginner/house-price-prediction/README.md) | ✅ Cross-validated model choice, one final test, JSON model file and 37 tests. Checked from a clean install, in Docker, and on Python 3.14 and 3.15 under five CPU kernels. |
+| Beginner projects B2, B4, B5, B7 | 📋 Ready: every module they need is complete. **Next: B2** |
+| Beginner projects B3, B6 | ⛔ Need module 10 |
+| Beginner project B8 | ⛔ Needs module 20 |
+| Beginner project B9 | ⛔ Needs module 21 |
+| Beginner project B10 | ⛔ Needs modules 14 and 15 |
 
 ## Phase 4 — Deep Learning 🚧
 

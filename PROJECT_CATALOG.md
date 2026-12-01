@@ -7,8 +7,8 @@ cost notes, troubleshooting, extension challenges and interview discussion point
 
 **Status legend:** ✅ built · 🚧 in progress · 📋 backlog
 
-> Nothing in this catalogue is built yet — the first execution of this repository delivered the
-> blueprint and the Getting Started module. See [`IMPLEMENTATION_TRACKER.md`](IMPLEMENTATION_TRACKER.md).
+> **Built so far:** [B1](projects/beginner/house-price-prediction/README.md). See [`IMPLEMENTATION_TRACKER.md`](IMPLEMENTATION_TRACKER.md) for which projects
+> are ready to build and which are waiting for modules.
 
 ---
 
@@ -18,7 +18,7 @@ Goal: complete an end-to-end ML workflow without a framework doing the thinking 
 
 | # | Project | Teaches | Modules needed | Status |
 | --- | --- | --- | --- | --- |
-| B1 | House-price prediction | Regression, train/test split, RMSE | 01, 05, 07 | 📋 |
+| B1 | [House-price prediction](projects/beginner/house-price-prediction/README.md) | Regression, train/test split, RMSE | 01, 05, 07 | ✅ |
 | B2 | Student-score prediction | Simple linear regression, correlation vs causation | 01, 02, 05 | 📋 |
 | B3 | Spam-email classifier | Text features, TF-IDF, naive Bayes, precision/recall | 05, 07, 10 | 📋 |
 | B4 | Customer-churn prediction | Class imbalance, business-cost-aware metrics | 05, 06, 07 | 📋 |

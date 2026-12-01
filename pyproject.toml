@@ -28,9 +28,10 @@ ignore = [
 "labs/*" = ["T201"]          # teaching scripts print their results on purpose
 "*/labs/*" = ["T201"]
 "scripts/*" = ["T201"]      # CLI tools print to the terminal by design
+"projects/*" = ["T201"]     # project commands print their results
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "projects"]
 python_files = ["test_*.py"]
 addopts = "-q --strict-markers"
 markers = [

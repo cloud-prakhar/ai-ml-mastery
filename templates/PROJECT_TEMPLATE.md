@@ -46,11 +46,11 @@ flowchart TD
 
 ## 4. Prerequisites
 
-**Modules:** [NN Module](../../NN-module/README.md), [NN Module](../../NN-module/README.md)
+**Modules:** [NN Module](../../../NN-module/README.md), [NN Module](../../../NN-module/README.md)
 
 **Tools:** Python 3.14+, {…}
 
-**Accounts/keys:** {…} — see [`.env.example`](../../.env.example). Never commit real values.
+**Accounts/keys:** {…} — see [`.env.example`](../../../.env.example). Never commit real values.
 
 **Hardware:** {CPU-only / 8 GB RAM / GPU required — be explicit, and prefer CPU-only where possible}
 
@@ -86,14 +86,14 @@ python scripts/download_data.py
 {project-name}/
 ├── README.md
 ├── requirements.txt
-├── src/
+├── {package_name}/       # must be unique to this project
 │   ├── __init__.py
 │   ├── data.py           # loading and validation
 │   ├── features.py       # transformations
 │   ├── model.py          # training and inference
 │   └── api.py            # serving
 ├── tests/
-│   └── test_*.py
+│   └── test_{package_name}.py
 ├── scripts/
 │   └── download_data.py
 ├── configs/
@@ -108,7 +108,7 @@ python scripts/download_data.py
 {What happens and why. Reference the code.}
 
 ```python
-# src/data.py
+# {package_name}/data.py
 ```
 
 **Expected output:**
@@ -123,8 +123,8 @@ python scripts/download_data.py
 ## 9. Running it
 
 ```bash
-python -m src.train        # train
-python -m src.api          # serve on http://localhost:8000
+python -m {package_name}.train        # train
+python -m {package_name}.api          # serve on http://localhost:8000
 ```
 
 **Expected output:**
@@ -184,7 +184,7 @@ pytest -q
 
 ### Local
 ```bash
-python -m src.api
+python -m {package_name}.api
 ```
 
 ### Docker
@@ -236,4 +236,4 @@ Confirm service names against current official documentation and record the veri
 
 ---
 
-[🏠 Project Catalog](../../PROJECT_CATALOG.md) · [Repository Home](../../README.md)
+[🏠 Project Catalog](../../../PROJECT_CATALOG.md) · [Repository Home](../../../README.md)

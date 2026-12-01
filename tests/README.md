@@ -23,6 +23,9 @@ Declared in [`pyproject.toml`](../pyproject.toml):
 - The **documented expected output** of examples, so that a library change breaks the build rather
   than quietly confusing a learner (see `test_documented_output_is_accurate` for the pattern)
 
+Each project's tests are in its own `tests/` folder under [`../projects/`](../projects/). `pytest -q`
+from the repository root runs those too.
+
 ## Contents
 
 | File | Covers |

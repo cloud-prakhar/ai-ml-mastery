@@ -9,6 +9,25 @@ This repository versions **content**, not software, so releases are milestones r
 
 ## [Unreleased]
 
+### Added — project B1 House-Price Prediction, the first project
+- [`projects/beginner/house-price-prediction/`](projects/beginner/house-price-prediction/README.md) compares four models using only the training rows. **The linear
+  model's error is 18.6, against 35.9 for the random forest and 166.2 for predicting the mean** (cross-validated root
+  mean squared error, in thousands). Its one test on 30 unseen homes gives 18.8, close to the data's noise of 18. The
+  README says why: the synthetic data is linear, so this says nothing about real homes.
+- The model is saved as JSON and checked when loaded. Homes outside the training ranges are refused. Training stops
+  without saving if a model it cannot save wins.
+- 37 tests cover the data, model, saved files and commands. They also compare the README with the real output, and the
+  project's pins with the root pins. Checked from a clean install, in Docker, and on Python 3.14 and 3.15 under five
+  OpenBLAS kernels; the diagram was rendered and viewed. CI does not build the Docker image.
+- Two glossary terms: extrapolation and model persistence.
+
+### Changed — how projects are laid out and tested
+- pytest now collects `projects/` as well as `tests/`, so CI runs each project's own tests.
+- Each project's package has a unique name, because packages called `src` would clash when the tests run together.
+  `templates/PROJECT_TEMPLATE.md` is updated, and its links now point to the right folders. `CLAUDE.md` and `memory.md`
+  record the rules.
+- The tracker shows which beginner projects are ready (B2, B4, B5 and B7) and which modules the others need.
+
 ### Fixed — short outages failed the external link check
 - A manual CI run failed because one working site was briefly unreachable: `scripts/check_links.py` retried after only 2
   seconds. After checking every link, it now waits 60 seconds and retries only the connection errors, one at a time. A

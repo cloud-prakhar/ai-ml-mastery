@@ -173,7 +173,17 @@ rule below exists because breaking it failed CI while every local run passed:
   not work around either.
 
 ### Tests
-Any code in `src/` or a project needs a test in `tests/`. Run them before claiming completion:
+Code in `src/` needs a test in the root `tests/`. Project code needs tests in the **project's own**
+`tests/` folder; CI runs both. Run them before claiming completion:
+
+- Give each project's package and test file a unique name. Never call the package `src`: all the
+  tests share one process, so the names would clash.
+- `check_examples.py` does not run shell commands, so add a test that compares the output shown in
+  the project README with the real output. Also test that the project's pins match the root pins.
+- Choose a model using only the training rows, and use the test rows once. Never use `pickle` for a
+  saved model when plain data will do.
+- Before calling a project done, follow its README in a clean environment, and build and run its
+  Docker image if it has one. Do not start a project until every module it needs is complete.
 
 ```bash
 pytest -q

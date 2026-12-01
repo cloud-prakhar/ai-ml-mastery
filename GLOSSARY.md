@@ -377,6 +377,10 @@ which a setting beats the best score so far.
 layers or time steps, producing inf or nan.
 → [08 Deep Learning](08-deep-learning/04-vanishing-gradients-normalisation-dropout-and-residuals.md)
 
+**Extrapolation** — Predicting outside the range of the training data, where the model has no
+evidence. It can be badly wrong without any warning.
+→ [B1 House-Price Prediction](projects/beginner/house-price-prediction/README.md)
+
 ## F
 
 **Expert system** — Software that gives specialist advice by applying hand-written rules from a
@@ -686,6 +690,10 @@ activations between them.
 **Mode collapse** — A generative model producing only part of the data's variety, such as one of
 several modes; common in GANs.
 → [08 Deep Learning](08-deep-learning/07-autoencoders-vaes-and-gans.md)
+
+**Model persistence** — Saving a trained model so it can be used later without retraining. Some
+formats, such as `pickle`, can run code when loaded.
+→ [B1 House-Price Prediction](projects/beginner/house-price-prediction/README.md)
 
 **MoE (Mixture of Experts)** — An architecture routing each token to a few specialist sub-networks,
 so capacity grows without proportional compute.
