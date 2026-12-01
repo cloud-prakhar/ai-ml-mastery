@@ -128,6 +128,13 @@ Every module and topic file carries a difficulty label (🟢🟡🔴🟣) and an
 - Type hints where practical. Meaningful names. Comments that explain *why*, not *what*.
 - Validate inputs. Handle errors. Log where it helps a learner debug.
 - **Never hardcode secrets.** Read from environment variables; document them in `.env.example`.
+- **Supported Python: 3.14 and 3.15.** Use the latest dependency versions that install on both. Check
+  the CPU wheel index for PyTorch and conda-forge for `environment.yml`: either can lag behind PyPI.
+- **After changing any pin**, run every example on both versions. For each changed output, check the
+  explanation as well as the numbers, and search module READMEs, quizzes, answers and assignments
+  for the old values: CI does not check those. Fix crashes first and rerun, because a crash hides
+  later changes in the same block. Fix code that relied on old behaviour; do not just paste in its
+  new output. Then run the dependency audit: it blocks only when CI is started manually.
 - Pin dependency versions in every example that installs anything, and **install the pinned
   set into a clean virtual environment before committing**. Your machine already having a
   compatible version is not evidence that the pins resolve.

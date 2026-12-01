@@ -38,7 +38,7 @@ entry beats a stub with a heading.
 ```bash
 git clone https://github.com/<your-username>/ai-ml-mastery.git
 cd ai-ml-mastery
-python3 -m venv .venv && source .venv/bin/activate
+python3.15 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt -r requirements-dev.txt
 pre-commit install
 ```

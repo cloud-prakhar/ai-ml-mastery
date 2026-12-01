@@ -287,8 +287,8 @@ def broken_increment():
     try:
         counter += 1          # Python sees an assignment -> treats counter as local
     except UnboundLocalError as error:
-        # Only the type is printed: Python 3.11 reworded this message, so the
-        # text differs between supported interpreters.
+        # Only the type is printed: Python rewords messages between versions,
+        # so never write code that depends on the exact text.
         print(type(error).__name__)
 
 
@@ -300,8 +300,9 @@ broken_increment()
 UnboundLocalError
 ```
 
-On Python 3.11 and newer the message reads `cannot access local variable 'counter' where it is not
-associated with a value`; on 3.10 it reads `local variable 'counter' referenced before assignment`.
+The full message reads `cannot access local variable 'counter' where it is not associated with a
+value`. Python 3.10 and older worded it differently: `local variable 'counter' referenced before
+assignment`.
 
 Python decides at compile time that `counter` is local, because the function assigns to it. Then
 `counter += 1` tries to read a local that has no value yet.

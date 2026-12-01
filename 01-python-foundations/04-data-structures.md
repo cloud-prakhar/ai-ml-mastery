@@ -165,7 +165,7 @@ except TypeError as error:
 **Output:**
 ```
 7
-TypeError: unhashable type: 'list'
+TypeError: cannot use 'list' as a dict key (unhashable type: 'list')
 ```
 
 ---

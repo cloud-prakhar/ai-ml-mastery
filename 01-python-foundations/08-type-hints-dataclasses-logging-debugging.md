@@ -624,18 +624,17 @@ Python prints:
 Traceback (most recent call last):
   File "pipeline.py", line 13, in <module>
     print(summarise([{"score": "0.9"}, {"value": "0.4"}]))
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "pipeline.py", line 9, in summarise
     scores = load_scores(rows)
-             ^^^^^^^^^^^^^^^^^
   File "pipeline.py", line 4, in load_scores
     scores.append(float(row["score"]))
                         ~~~^^^^^^^^^
 KeyError: 'score'
 ```
 
-*(Captured on Python 3.12. Python 3.10 shows the same frames without the `^^^` position markers,
-which were added in 3.11.)*
+*(Captured on Python 3.15; 3.14 prints the same. The `~~~^^^` markers show which part of the line
+failed. Python leaves them out when they would cover the whole line. Your file path may be longer.)*
 
 Read it like this:
 

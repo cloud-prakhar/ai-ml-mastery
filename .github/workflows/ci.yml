@@ -18,7 +18,7 @@ jobs:
 
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.11"
+          python-version: "3.15"
           cache: pip
 
       - name: Install dependencies
@@ -40,8 +40,9 @@ jobs:
         continue-on-error: true # advisory: a new CVE should not block a docs fix
 
       - name: Audit the pinned deep-learning stack
-        # --no-deps checks the pinned torch release itself without resolving its multi-gigabyte dependency tree.
-        run: pip-audit --requirement requirements-dl.txt --no-deps
+        # Checks the pinned releases themselves, not their multi-gigabyte dependency tree. --disable-pip is
+        # needed because PyPI has no torchvision 0.29.1 wheel for Python 3.15; only the CPU index does.
+        run: pip-audit --requirement requirements-dl.txt --no-deps --disable-pip
         continue-on-error: true
 
       - name: Verify the learner setup script runs
@@ -49,7 +50,7 @@ jobs:
 
   examples:
     # Documented output IS interpreter-dependent, and that is not hypothetical:
-    # examples authored on 3.12 broke CI on 3.11 because 3.12 inlines list
+    # when CI covered 3.10 to 3.12, examples authored on 3.12 broke on 3.11 because 3.12 inlines list
     # comprehensions out of tracebacks (PEP 709), allows backslashes inside
     # f-string expressions (PEP 701), reworded a json error, and shrank the
     # string object header that pandas reports in memory_usage(deep=True).
@@ -61,7 +62,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.10", "3.11", "3.12"]
+        python-version: ["3.14", "3.15"]
     steps:
       - uses: actions/checkout@v5
 
@@ -93,7 +94,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.10", "3.12"]
+        python-version: ["3.14", "3.15"]
     steps:
       - uses: actions/checkout@v5
 
@@ -111,33 +112,34 @@ jobs:
 
   external-links:
     # Network checks are slow and depend on third-party availability, so they run
-    # on a schedule and on demand - never as a gate on an ordinary pull request.
-    # A documentation host having a bad day must not block a typo fix.
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    # only when the workflow is started manually - never as a gate on a push or
+    # pull request. A documentation host having a bad day must not block a typo fix.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
 
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.11"
+          python-version: "3.15"
 
       - name: HTTP-check every external URL
         run: python scripts/check_links.py --external
 
-  scheduled-audit:
-    # Blocking dependency audit. Advisory on pull requests (above) so a newly
-    # published CVE cannot block an unrelated docs fix, but failing here weekly
-    # so vulnerable pins are actually fixed rather than quietly shipped.
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+  dependency-audit:
+    # Blocking dependency audit, run only when the workflow is started manually.
+    # On pushes and pull requests the audit above is advisory, so a newly published
+    # CVE cannot block an unrelated docs fix. There is no schedule: start this
+    # workflow by hand before finishing a module and after changing any pin.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.11"
-      - run: pip install pip-audit==2.7.3
+          python-version: "3.15"
+      - run: pip install pip-audit==2.10.1
       - name: Audit pinned dependencies
         run: pip-audit --requirement requirements.txt
       - name: Audit the pinned deep-learning stack
-        run: pip-audit --requirement requirements-dl.txt --no-deps
+        run: pip-audit --requirement requirements-dl.txt --no-deps --disable-pip

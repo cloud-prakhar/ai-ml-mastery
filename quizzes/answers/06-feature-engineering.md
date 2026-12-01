@@ -69,7 +69,7 @@ required (credit scorecards assign points per band); robustness against extreme 
 averaging within bands stabilises estimates.
 
 **16. Spline versus bins** — a spline is flexible like bins but continuous, so predictions do not jump at
-arbitrary boundaries, and it usually needs fewer columns: 6 knots scored 0.928 against 0.892 for 10 bins.
+arbitrary boundaries, and it usually needs fewer columns: 6 knots scored 0.928 against 0.893 for 10 bins.
 
 **17. Log target, low totals** — exponentiating a prediction of mean log spend gives the geometric mean, which
 for log-normal errors is the median, below the arithmetic mean. Each prediction can look fine while their sum is
@@ -107,11 +107,11 @@ means from all training data.
 
 **26. The noise ID** — on training rows, the row's own label made up roughly half of its ID's mean (about
 two training rows per ID), so the encoded ID looked like the best feature and training AUC jumped to 0.942. The
-model leaned on it and neglected the real signal. On test rows the ID means nothing, so AUC fell — below 0.734,
+model leaned on it and neglected the real signal. On test rows the ID means nothing, so AUC fell — below 0.733,
 because the model had learned to rely on a feature that turned into noise.
 
 **27. The `TargetEncoder` trap** — `fit_transform` cross-fits on training data, but `fit` followed by `transform`
-on the same data does not, and leaks like the naive version (0.556). `Pipeline.fit` calls `fit_transform` on each
+on the same data does not, and leaks like the naive version (0.546). `Pipeline.fit` calls `fit_transform` on each
 step, so inside a pipeline it is used correctly.
 
 **28. Hashing** — it maps unbounded or never-seen categories to a fixed number of columns with no stored
@@ -244,7 +244,7 @@ change; for a feature predicting the value at $t$, also change the value at $t$.
 uses the whole series' mean and standard deviation, including every future value.
 
 **64. Adversarial validation** — label training rows 0 and new rows 1, and train a classifier to tell them apart.
-0.505 means indistinguishable; 0.964 means the distributions clearly differ, and the classifier's important
+0.507 means indistinguishable; 0.965 means the distributions clearly differ, and the classifier's important
 features — or per-feature PSI — show where.
 
 **65. PSI** — $\sum_i (a_i - e_i)\ln(a_i/e_i)$ over bins of the reference distribution. The thresholds are a

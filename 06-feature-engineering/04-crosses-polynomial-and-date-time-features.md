@@ -21,7 +21,7 @@ By the end of this topic you will be able to:
 - [Leakage](../03-data-foundations/05-lineage-versioning-privacy-and-leakage.md) — temporal leakage and chronological splits
 
 ```bash
-pip install -r requirements.txt      # scikit-learn==1.5.2, pandas==2.2.3, numpy==2.1.3
+pip install -r requirements.txt      # scikit-learn==1.9.1, pandas==3.1.2, numpy==2.5.5
 ```
 
 ---

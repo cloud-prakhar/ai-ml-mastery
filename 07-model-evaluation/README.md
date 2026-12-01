@@ -34,7 +34,7 @@ By the end of this module you will be able to:
   [Probability](../02-mathematics-for-ai/06-probability.md)
 
 ```bash
-pip install -r requirements.txt      # scikit-learn==1.5.2, scipy==1.14.1, numpy==2.1.3, pandas==2.2.3
+pip install -r requirements.txt      # scikit-learn==1.9.1, scipy==1.18.1, numpy==2.5.5, pandas==3.1.2
 ```
 
 ---

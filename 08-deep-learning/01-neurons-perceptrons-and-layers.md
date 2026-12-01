@@ -23,7 +23,7 @@ By the end of this topic you will be able to:
 
 ```bash
 pip install -r requirements.txt
-pip install -r requirements-dl.txt --index-url https://download.pytorch.org/whl/cpu    # torch==2.14.0, CPU build
+pip install -r requirements-dl.txt --index-url https://download.pytorch.org/whl/cpu    # torch==2.15.0, CPU build
 ```
 
 macOS: drop the `--index-url` part. See [the module overview](README.md) for why PyTorch is installed separately.

@@ -22,7 +22,7 @@ By the end of this topic you will be able to:
 - [Topic 4: Symbolic AI and Expert Systems](04-symbolic-ai-and-expert-systems.md)
 
 ```bash
-pip install -r requirements.txt      # numpy==2.1.3
+pip install -r requirements.txt      # numpy==2.5.5
 ```
 
 ---
@@ -445,7 +445,7 @@ remedy is cheap: measure before scaling.
 ## 📖 Additional learning resources
 
 - [AI Index Report — Stanford Institute for Human-Centered AI](https://hai.stanford.edu/ai-index) — verified 2026-09-14 (annual; tracks the modern period)
-- [ImageNet — Stanford Vision Lab and Princeton University](https://www.image-net.org/) — verified 2026-09-14
+- [ImageNet Large Scale Visual Recognition Challenge — Russakovsky et al., arXiv](https://arxiv.org/abs/1409.0575) — verified 2026-12-01
 
 ---
 

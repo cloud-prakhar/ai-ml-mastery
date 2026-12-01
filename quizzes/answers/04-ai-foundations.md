@@ -106,7 +106,7 @@ two-pixel shift moves the dark pixels to positions associated with other digits.
 land below it.
 
 **25. The confidence finding** — median confidence on inverted digits was **1.00**, the same as on real
-digits, and 463 of 540 wrong answers had confidence above 0.9. The model could not signal that it was
+digits, and more than 80% of those wrong answers had confidence above 0.9. The model could not signal that it was
 outside its competence, so thresholding on confidence would not have caught the failure.
 
 **26. Why AGI is hard to confirm** — there is no agreed definition or test. Economic, behavioural,

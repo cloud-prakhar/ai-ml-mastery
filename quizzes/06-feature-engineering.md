@@ -43,7 +43,7 @@ Answers: [`answers/06-feature-engineering.md`](answers/06-feature-engineering.md
 23. Write the target-encoding shrinkage formula and explain the role of m.
 24. Why does shrinkage alone not prevent target-encoding leakage?
 25. Describe cross-fitting for target encoding.
-26. Naive target encoding of a pure-noise ID gave training AUC 0.942 and test AUC 0.554, below the 0.734 without the ID. Explain both numbers.
+26. Naive target encoding of a pure-noise ID gave training AUC 0.942 and test AUC 0.563, below the 0.733 without the ID. Explain both numbers.
 27. What is the trap in scikit-learn's `TargetEncoder`, and why does a `Pipeline` avoid it?
 28. What problem does feature hashing solve, and what does it cost?
 29. With 4,096 hashing columns for 2,000 IDs, 813 IDs shared a column. Why so many?
@@ -93,7 +93,7 @@ Answers: [`answers/06-feature-engineering.md`](answers/06-feature-engineering.md
 61. What does the single-feature scan catch, and why did it miss `postcode_churn_rate`?
 62. How did the honest recomputation expose `postcode_churn_rate`?
 63. State the future-perturbation test. What did it reveal about `global_zscore`?
-64. What is adversarial validation, and what does an AUC of 0.505 versus 0.964 tell you?
+64. What is adversarial validation, and what does an AUC of 0.507 versus 0.965 tell you?
 65. Write the PSI formula. Why are thresholds like 0.1 and 0.25 only rules of thumb?
 66. Name the components of a feature store and what each does.
 67. Why must a feature never change meaning under the same name?

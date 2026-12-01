@@ -76,6 +76,7 @@ flowchart TD
     M34 --> M41[41 Case Studies]
     M34 --> M42[42 Capstones]
     M36 --> M42
+    class M01,M02,M03,M04,M05,M06,M07,M08,M09 done
     classDef done fill:#d1fae5,stroke:#059669,color:#064e3b
 ```
 
@@ -86,24 +87,27 @@ prerequisites — dip into them at any point.
 
 ## 3. Recommended order
 
+✅ marks modules that are complete. The rest are planned; see
+[`IMPLEMENTATION_TRACKER.md`](IMPLEMENTATION_TRACKER.md).
+
 ### Phase A — Get running 🟢
-1. [00 Getting Started](00-getting-started/README.md) ✅ *available now*
-2. [04 AI Foundations](04-ai-foundations/README.md) — read this while your downloads finish
-3. [01 Python Foundations](01-python-foundations/README.md)
+1. [00 Getting Started](00-getting-started/README.md) ✅
+2. [04 AI Foundations](04-ai-foundations/README.md) ✅ — read this while your downloads finish
+3. [01 Python Foundations](01-python-foundations/README.md) ✅
 
 ### Phase B — Think in data and maths 🟢
-4. [02 Mathematics for AI](02-mathematics-for-ai/README.md)
-5. [03 Data Foundations](03-data-foundations/README.md)
+4. [02 Mathematics for AI](02-mathematics-for-ai/README.md) ✅
+5. [03 Data Foundations](03-data-foundations/README.md) ✅
 
 ### Phase C — Classical machine learning 🟡
-6. [05 Machine Learning](05-machine-learning/README.md)
-7. [07 Model Evaluation](07-model-evaluation/README.md)
-8. [06 Feature Engineering](06-feature-engineering/README.md)
+6. [05 Machine Learning](05-machine-learning/README.md) ✅
+7. [07 Model Evaluation](07-model-evaluation/README.md) ✅
+8. [06 Feature Engineering](06-feature-engineering/README.md) ✅
 9. Build 3 [beginner projects](projects/beginner/)
 
 ### Phase D — Deep learning 🟡
-10. [08 Deep Learning](08-deep-learning/README.md)
-11. [09 Computer Vision](09-computer-vision/README.md) *and/or* [10 NLP](10-natural-language-processing/README.md)
+10. [08 Deep Learning](08-deep-learning/README.md) ✅
+11. [09 Computer Vision](09-computer-vision/README.md) ✅ *and/or* [10 NLP](10-natural-language-processing/README.md)
 12. [11 Transformers](11-transformers/README.md)
 
 ### Phase E — Generative AI 🔴
@@ -132,7 +136,7 @@ prerequisites — dip into them at any point.
 31. [37 Research Paper Learning](37-research-paper-learning/README.md)
 32. [41 Case Studies](41-case-studies/README.md)
 33. [42 Capstone Projects](42-capstone-projects/README.md)
-34. [38 Interview Preparation](38-interview-preparation/README.md)
+34. [38 Interview Preparation](38-interview-preparation/README.md) ✅
 
 ---
 

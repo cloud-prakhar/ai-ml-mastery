@@ -145,8 +145,9 @@ confidence_normal = model.predict_proba(X_test).max(axis=1)
 confidence_inverted = model.predict_proba(inverted).max(axis=1)
 print(f"\nmedian confidence on normal digits:   {np.median(confidence_normal):.2f}")
 print(f"median confidence on inverted digits: {np.median(confidence_inverted):.2f}  (every one wrong)")
-print(f"inverted digits predicted with confidence above 0.9: "
-      f"{(confidence_inverted > 0.9).sum()} of {len(inverted)}")
+# The exact count changes by one between CPUs, because one digit sits almost on 0.9.
+print(f"over 80% of inverted digits predicted with confidence above 0.9: "
+      f"{(confidence_inverted > 0.9).mean() > 0.8}")
 
 print(f"\nblank image -> still answers digit {model.predict(blank)[0]}; "
       f"'not a digit' is not an option it has")
@@ -161,7 +162,7 @@ chance level for 10 classes:    10.0%
 
 median confidence on normal digits:   1.00
 median confidence on inverted digits: 1.00  (every one wrong)
-inverted digits predicted with confidence above 0.9: 463 of 540
+over 80% of inverted digits predicted with confidence above 0.9: True
 
 blank image -> still answers digit 8; 'not a digit' is not an option it has
 ```
@@ -173,7 +174,7 @@ blank image -> still answers digit 8; 'not a digit' is not an option it has
 2. **Inverting colours drops accuracy to exactly zero** — not to chance. The model is systematically,
    not randomly, wrong, because inverted images push every pixel feature the opposite way.
 3. **The confidence does not drop.** The median confidence on the inverted digits is the same 1.00 as
-   on real ones, and 463 of 540 wrong answers come with over 90% confidence. **A narrow system
+   on real ones, and more than 80% of those wrong answers come with over 90% confidence. **A narrow system
    usually cannot tell you that it is outside its competence.** That is the property that makes
    narrowness dangerous in production, and it is not unique to small models.
 

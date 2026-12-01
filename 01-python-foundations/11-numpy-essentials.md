@@ -21,7 +21,7 @@ By the end of this topic you will be able to:
 [Topic 10: Working with JSON, CSV and APIs](10-json-csv-and-apis.md), and the pinned environment:
 
 ```bash
-pip install -r requirements.txt      # numpy==2.1.3
+pip install -r requirements.txt      # numpy==2.5.5
 ```
 
 Every example below was executed with **NumPy 2.1.3**. Run the examples from the repository root,

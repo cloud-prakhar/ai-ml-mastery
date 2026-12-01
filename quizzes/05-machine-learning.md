@@ -60,9 +60,9 @@ Answers: [`answers/05-machine-learning.md`](answers/05-machine-learning.md)
 
 35. How does boosting differ from bagging in what it reduces and how it uses trees?
 36. Explain gradient boosting as gradient descent. What is the pseudo-residual under squared error?
-37. At learning rate 1.0 the best loss came at 8 trees and the final loss was 0.7317. Explain.
+37. At learning rate 1.0 the best loss came at 8 trees and the final loss was 0.7286. Explain.
 38. Why was learning rate 0.1 "not finished" at 200 trees?
-39. Early stopping scored 0.893, below the default model's 0.915. Why, and what should you do?
+39. Early stopping scored 0.893, below the default model's 0.920. Why, and what should you do?
 40. Why is histogram gradient boosting faster?
 41. Name one situation each that favours XGBoost, LightGBM and CatBoost.
 

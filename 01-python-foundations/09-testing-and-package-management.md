@@ -476,7 +476,7 @@ now that you have written a package: **each project gets its own set of installe
 Without that, two projects needing different NumPy versions cannot coexist.
 
 ```bash
-python3 -m venv .venv
+python3.15 -m venv .venv
 source .venv/bin/activate          # Windows: .\.venv\Scripts\Activate.ps1
 which python                       # confirms you are inside it
 ```
@@ -499,7 +499,7 @@ added after a broken pin shipped unnoticed because CI only ever installed the de
 ### Pin exact versions
 
 ```text
-numpy==2.1.3          # exact - reproducible
+numpy==2.5.5          # exact - reproducible
 numpy>=2.0            # a range - "whatever is newest today"
 numpy                 # unpinned - a different library every install
 ```

@@ -286,8 +286,7 @@ drops up to `batch_size - 1` samples — with 10 samples and a batch size of 4, 
 last two and never see an error.
 
 > Python 3.12 added [`itertools.batched`](https://docs.python.org/3/library/itertools.html#itertools.batched),
-> which does this for you. This repository targets 3.10+, and writing it once is worth more than
-> importing it.
+> which does this for you. Use it in real code; writing it once here shows how it works.
 
 ### Generator expressions
 

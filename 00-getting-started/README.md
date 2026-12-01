@@ -135,7 +135,7 @@ called `My`. Quote it: `cd "My Documents"`.
 Python is the language you will write in. It is popular in AI for one boring, decisive reason:
 almost every AI library is written for it, so you get decades of other people's work for free.
 
-**We need Python 3.10 or newer.** Older versions will fail on syntax used throughout this repository.
+**We need Python 3.14 or newer.** Older versions will fail on syntax used throughout this repository.
 
 ### Windows
 
@@ -156,28 +156,43 @@ macOS ships an old Python that you should not use for projects. Install [Homebre
 first, then:
 
 ```bash
-brew install python@3.11
-python3 --version
+brew install python@3.15
+python3.15 --version
 ```
 
-### Linux / WSL2 (Ubuntu or Debian)
+### Linux / WSL2 (Ubuntu)
+
+Ubuntu's own `python3` may be too old: Ubuntu 24.04 has Python 3.12. Install 3.15 **next to it** from
+[deadsnakes](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa) (verified 2026-12-01), a
+**community** package source that is not run by Ubuntu or the Python project:
 
 ```bash
 sudo apt update
-sudo apt install python3 python3-pip python3-venv -y
-python3 --version
+sudo apt install software-properties-common -y
+sudo add-apt-repository ppa:deadsnakes/ppa -y
+sudo apt update
+sudo apt install python3.15 python3.15-venv -y
+python3.15 --version
 ```
 
-The `python3-venv` package is separate on Debian-based systems and is genuinely required — leaving
-it out produces a confusing error the first time you create a virtual environment.
+The `python3.15-venv` package is separate and is genuinely required — leaving it out produces a
+confusing error the first time you create a virtual environment.
+
+⚠️ **Never remove or replace the system `python3`.** Ubuntu's own tools depend on it. `python3` will
+still show the older version, so use `python3.15` to create environments.
+
+These steps were tested on Ubuntu 24.04. **Do not use deadsnakes on Debian**: it is built for Ubuntu.
+If Debian's own packages do not include Python 3.14 or newer, get it from
+[python.org/downloads](https://www.python.org/downloads/). This guide does not include tested steps
+for Debian.
 
 ### Expected output
 
 ```
-Python 3.11.9
+Python 3.15.2
 ```
 
-Any version 3.10 or higher is fine.
+Any version 3.14 or higher is fine.
 
 ### ⚠️ `python` vs `python3` vs `py`
 
@@ -186,8 +201,8 @@ This confuses nearly everyone:
 | System | Use |
 | --- | --- |
 | Windows | `py` (or `python`) |
-| macOS | `python3` — plain `python` may be missing or ancient |
-| Linux | `python3` |
+| macOS | `python3.15` — plain `python` or `python3` may be missing or too old |
+| Linux | `python3.15` — plain `python3` is the system version and may be too old |
 
 **Inside an activated virtual environment, plain `python` works everywhere.** That is one of several
 reasons to always use one.
@@ -215,7 +230,7 @@ flowchart TD
     SYS["System Python<br/>keep this clean"]
     SYS --> V1["Project A<br/>.venv<br/>numpy 1.24"]
     SYS --> V2["Project B<br/>.venv<br/>numpy 2.1"]
-    SYS --> V3["This repository<br/>.venv<br/>numpy 2.1.3"]
+    SYS --> V3["This repository<br/>.venv<br/>numpy 2.5.5"]
 
     style SYS fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
     style V1 fill:#d1fae5,stroke:#059669,color:#064e3b
@@ -229,9 +244,11 @@ so `python` and `pip` resolve to the private copies instead of the system ones.
 
 ### 💻 Creating one
 
+If you installed Python 3.14, use `python3.14` instead of `python3.15`.
+
 ```bash
 # macOS / Linux / WSL
-python3 -m venv .venv
+python3.15 -m venv .venv
 
 # Windows PowerShell
 py -m venv .venv
@@ -293,7 +310,7 @@ This permits locally-created scripts and signed remote ones. It does not disable
 # Always activate your environment first, then:
 pip install numpy
 
-pip install numpy==2.1.3          # a specific version
+pip install numpy==2.5.5          # a specific version
 pip install -r requirements.txt   # everything a project needs
 pip list                          # what is installed here
 pip show numpy                    # details, including WHERE it is installed
@@ -323,7 +340,7 @@ another reason for per-project environments: you can delete the ones you are not
 `pip install` runs code from the internet on your machine. Two habits:
 
 1. **Check the package name.** Typo-squatting is real — a package named `numpny` may not be friendly.
-2. **Pin versions in shared projects.** `numpy==2.1.3` is reproducible; `numpy` is whatever ships
+2. **Pin versions in shared projects.** `numpy==2.5.5` is reproducible; `numpy` is whatever ships
    the day someone installs it.
 
 Never run `pip install` with `sudo`. If you feel you need to, you are outside a virtual environment.
@@ -342,7 +359,7 @@ build scientific packages on Windows.
 ```bash
 # Install Miniconda from https://docs.conda.io/projects/miniconda/
 
-conda create -n ai-ml-mastery python=3.11
+conda create -n ai-ml-mastery python=3.15
 conda activate ai-ml-mastery
 conda install numpy pandas scikit-learn
 conda deactivate
@@ -606,7 +623,7 @@ git clone https://github.com/<your-username>/ai-ml-mastery.git
 cd ai-ml-mastery
 
 # 2. Create a virtual environment
-python3 -m venv .venv           # Windows: py -m venv .venv
+python3.15 -m venv .venv           # Windows: py -m venv .venv
 
 # 3. Activate it
 source .venv/bin/activate       # Windows: .\.venv\Scripts\Activate.ps1
@@ -628,13 +645,13 @@ Environment check for ai-ml-mastery
   Platform: Linux 6.6.87 (x86_64)
   Interpreter: /home/you/ai-ml-mastery/.venv/bin/python
 
-  PASS  Python 3.11 (need 3.10 or newer)
+  PASS  Python 3.15 (need 3.14 or newer)
   PASS  Virtual environment active: /home/you/ai-ml-mastery/.venv
-  PASS  numpy 2.1.3 - array maths - the foundation of everything numeric
-  PASS  pandas 2.2.3 - tabular data handling
-  PASS  scikit-learn 1.5.2 - classical machine-learning models
-  PASS  matplotlib 3.9.2 - plotting
-  PASS  jupyterlab 4.6.2 - notebook interface
+  PASS  numpy 2.5.5 - array maths - the foundation of everything numeric
+  PASS  pandas 3.1.2 - tabular data handling
+  PASS  scikit-learn 1.9.1 - classical machine-learning models
+  PASS  matplotlib 3.11.2 - plotting
+  PASS  jupyterlab 4.6.6 - notebook interface
   PASS  git version 2.43.0
 
 Everything checks out. You are ready to start.
@@ -699,7 +716,7 @@ Then activate again. This applies to your user only and still blocks unsigned re
 
 **Fix:** Use a virtual environment. That is the intended solution, not a workaround.
 ```bash
-python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+python3.15 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
 ```
 Do **not** use `--break-system-packages`. The name is a warning, not a suggestion.
 </details>
@@ -711,7 +728,7 @@ Do **not** use `--break-system-packages`. The name is a warning, not a suggestio
 
 **Fix:**
 ```bash
-sudo apt install python3-venv -y
+sudo apt install python3.15-venv -y
 ```
 </details>
 
@@ -772,7 +789,7 @@ Good news: this costs you nothing.
 ```bash
 deactivate
 rm -rf .venv                          # Windows: Remove-Item -Recurse -Force .venv
-python3 -m venv .venv
+python3.15 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```

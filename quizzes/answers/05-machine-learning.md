@@ -151,7 +151,7 @@ flipped labels, becoming confidently wrong. Its best came at 8 trees and by 200 
 more trees; with more rounds it would likely improve further.
 
 **39. Early stopping** — it held out 15% of the 1,400 training rows as validation, so the model trained on fewer rows,
-and the small validation set was noisy enough to stop early at 62 rounds. Compare against the model without early
+and the small validation set was noisy enough to stop early at 50 rounds. Compare against the model without early
 stopping; on small data, cross-validate the number of rounds instead.
 
 **40. Histogram boosting** — features are bucketed into at most 255 bins, so finding a split scans bins rather than
@@ -191,7 +191,7 @@ and it changes a decision.
 plot can make well-separated classes look inseparable.
 
 **50. t-SNE** — it preserves local neighbourhoods. Do not interpret distances between clusters (the digit-0 to
-digit-1 gap was 96, 57 or 25 depending on perplexity) or cluster sizes and densities.
+digit-1 gap was 103, 57 or 19 depending on perplexity) or cluster sizes and densities.
 
 **51. t-SNE as features** — it has no `transform()`: it optimises positions for the given points only, is
 seed-dependent, and cannot map new data consistently.

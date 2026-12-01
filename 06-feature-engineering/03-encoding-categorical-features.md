@@ -23,7 +23,7 @@ By the end of this topic you will be able to:
 - [Boosting](../05-machine-learning/06-boosting.md) — histogram gradient boosting
 
 ```bash
-pip install -r requirements.txt      # scikit-learn==1.5.2, pandas==2.2.3, numpy==2.1.3
+pip install -r requirements.txt      # scikit-learn==1.9.1, pandas==3.1.2, numpy==2.5.5
 ```
 
 ---
@@ -149,11 +149,11 @@ print(f"{'the true formula':<22}{roc_auc_score(y_test, true_logit):>10.3f}")
 **Output:**
 ```
 test ROC AUC            logistic  boosting
-one-hot                    0.767     0.713
-ordinal codes              0.678     0.723
-frequency                  0.695     0.711
-target, cross-fitted       0.763     0.723
-native categorical             -     0.724
+one-hot                    0.767     0.715
+ordinal codes              0.678     0.722
+frequency                  0.695     0.712
+target, cross-fitted       0.763     0.722
+native categorical             -     0.722
 income alone               0.678
 the true formula           0.779
 ```
@@ -164,7 +164,7 @@ perfect ranking; [07 Model Evaluation](../07-model-evaluation/README.md) covers 
 **Ordinal codes gave the linear model exactly nothing.** 0.678 is the score of income alone: the city codes
 follow the city names, which here happen to be popularity ranks, and "higher code" says nothing about the
 outcome — so the best linear weight is roughly zero. Boosting could use
-the same codes (0.723) because a tree can carve the code range into groups.
+the same codes (0.722) because a tree can carve the code range into groups.
 
 **Frequency encoding barely helped either model** — by design, city size here is unrelated to the outcome.
 Frequency encoding only works when *how common* a category is carries the signal. Check that before using it.
@@ -290,23 +290,23 @@ for name, (train_enc, test_enc) in {
 **Output:**
 ```
 encoding of a pure-noise ID        train AUC  test AUC
-none (signal only)                     0.777     0.734
-naive in-sample means                  0.942     0.554
-TargetEncoder, cross-fitted            0.807     0.727
-TargetEncoder, fit then transform      0.944     0.556
+none (signal only)                     0.777     0.733
+naive in-sample means                  0.942     0.563
+TargetEncoder, cross-fitted            0.809     0.724
+TargetEncoder, fit then transform      0.944     0.546
 ```
 
 **Naive target encoding made the model worse than ignoring the ID.** On training data the encoded ID looked
 like the best feature available — training AUC jumped from 0.777 to 0.942 — because with about two training rows per ID,
 each row's own label made up roughly half of its ID's mean. The model leaned on it. On test data, where the ID means nothing, AUC collapsed to
-0.554: **far below the 0.734 the model scores with no ID at all.** Leakage does not only inflate a score; it
+0.563: **far below the 0.733 the model scores with no ID at all.** Leakage does not only inflate a score; it
 teaches the model to ignore the features that work.
 
-**Cross-fitting fixed it.** Training AUC barely rose, and test AUC stayed at 0.727 — the noise ID was
+**Cross-fitting fixed it.** Training AUC barely rose, and test AUC stayed at 0.724 — the noise ID was
 correctly treated as nearly useless.
 
 **The last line is the trap.** `TargetEncoder.fit_transform` cross-fits; calling `fit` then `transform` on
-the same training data does **not**, and leaks exactly as badly as the naive version (0.556). Every other
+the same training data does **not**, and leaks about as badly as the naive version (0.546). Every other
 scikit-learn transformer gives the same result either way, so this one surprises people. Inside a `Pipeline`
 it is handled correctly, because `Pipeline.fit` calls `fit_transform` — another reason to keep feature steps
 in one.
@@ -371,7 +371,7 @@ column count from the collision rate you can tolerate, not from the number of ca
 | Mistake | Why it happens | Fix |
 | --- | --- | --- |
 | Ordinal codes for a linear model | `OrdinalEncoder` is convenient | The codes scored exactly the same as leaving the city out |
-| Target encoding with in-sample means | It is the obvious implementation | Test AUC fell from 0.734 to 0.554 |
+| Target encoding with in-sample means | It is the obvious implementation | Test AUC fell from 0.733 to 0.563 |
 | `TargetEncoder().fit(X, y).transform(X)` on training data | Every other transformer allows it | Use `fit_transform`, or a `Pipeline` |
 | Frequency encoding by default | It is compact | Only useful when frequency itself carries signal |
 | Too few hashing columns | Chosen by the number of categories | Measure collisions; 4,096 columns still collided for 40% of 2,000 IDs |
@@ -441,7 +441,7 @@ plan for unseen and changing postcodes. A jump that large deserves suspicion fir
 - **Ordinal codes are meaningless to linear models**; trees can use them.
 - **Frequency encoding works only when frequency carries signal.**
 - Target encoding is compact and strong, needs **shrinkage** for small categories and **cross-fitting** always.
-- Naive target encoding of a noise ID **cut test AUC from 0.734 to 0.554**.
+- Naive target encoding of a noise ID **cut test AUC from 0.733 to 0.563**.
 - **`TargetEncoder.fit().transform()` leaks; `fit_transform()` does not.** Keep it in a `Pipeline`.
 - **Hashing** handles unbounded categories; collisions start early — measure them.
 

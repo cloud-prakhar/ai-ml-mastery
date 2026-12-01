@@ -28,7 +28,7 @@ virtual environment, and a terminal you are not afraid of.
 
 ```bash
 source .venv/bin/activate      # Windows: .\.venv\Scripts\Activate.ps1
-python --version               # 3.10 or newer
+python --version               # 3.14 or newer
 ```
 
 ---

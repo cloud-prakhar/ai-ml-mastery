@@ -22,7 +22,7 @@ By the end of this topic you will be able to:
   [01 Python Foundations](../01-python-foundations/README.md)
 
 ```bash
-pip install -r requirements.txt      # numpy==2.1.3; everything else is the standard library
+pip install -r requirements.txt      # numpy==2.5.5; everything else is the standard library
 ```
 
 ---

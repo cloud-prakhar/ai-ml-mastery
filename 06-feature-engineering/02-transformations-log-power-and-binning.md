@@ -20,7 +20,7 @@ By the end of this topic you will be able to:
 - [Regression](../05-machine-learning/03-regression.md)
 
 ```bash
-pip install -r requirements.txt      # scikit-learn==1.5.2, scipy==1.14.1, numpy==2.1.3
+pip install -r requirements.txt      # scikit-learn==1.9.1, scipy==1.18.1, numpy==2.5.5
 ```
 
 ---
@@ -133,7 +133,7 @@ log                      0.949     0.931
 Box-Cox                  0.949     0.931
 Yeo-Johnson              0.949     0.931
 quantile to normal       0.936     0.931
-10 quantile bins         0.892     0.772
+10 quantile bins         0.893     0.772
 spline, 6 knots          0.928     0.931
 
 Box-Cox chose lambda = 0.025   (lambda 0 is exactly the log)
@@ -154,7 +154,7 @@ too.) Notice also that the tree lost to the transformed linear model: it approxi
 steps.
 
 **Binning cost both models something, for different reasons.** The linear model lost information within each
-bin (0.892 against 0.949). The tree dropped to 0.772 because one-hot bins force it to spend a split on each
+bin (0.893 against 0.949). The tree dropped to 0.772 because one-hot bins force it to spend a split on each
 bin, and a depth-4 tree can only isolate a few. Never one-hot bin a feature before a tree.
 
 ---
@@ -172,7 +172,7 @@ Binning throws information away. It still has real uses:
 
 When the effect is smooth and you only want flexibility, prefer a **spline**: it is flexible like bins but
 continuous, so predictions do not jump at an arbitrary boundary. Here the 6-knot spline beat 10 bins, 0.928
-against 0.892, with fewer columns.
+against 0.893, with fewer columns.
 
 ```mermaid
 flowchart TD

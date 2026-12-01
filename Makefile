@@ -2,12 +2,15 @@
 .DEFAULT_GOAL := help
 .PHONY: help setup verify test lint format links links-external examples datasets check clean modules up down
 
+# Interpreter that creates .venv. With Python 3.14:  make setup PYTHON=python3.14
+PYTHON ?= python3.15
+
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
 		awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
 
 setup: ## Create a virtual environment and install dependencies
-	python3 -m venv .venv
+	$(PYTHON) -m venv .venv
 	./.venv/bin/pip install --upgrade pip
 	./.venv/bin/pip install -r requirements.txt
 	@echo ""

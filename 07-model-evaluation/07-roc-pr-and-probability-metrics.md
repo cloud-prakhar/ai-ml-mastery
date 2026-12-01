@@ -23,7 +23,7 @@ By the end of this topic you will be able to:
   PR AUC first disagreed
 
 ```bash
-pip install -r requirements.txt      # scikit-learn==1.5.2, numpy==2.1.3
+pip install -r requirements.txt      # scikit-learn==1.9.1, numpy==2.5.5
 ```
 
 ---

@@ -8,13 +8,14 @@
 #
 #   pip install -r requirements-dl.txt --index-url https://download.pytorch.org/whl/cpu
 #
-# macOS: plain `pip install -r requirements-dl.txt` (the macOS wheel has no CUDA).
+# Use the same command on Apple silicon macOS. Without --index-url, pip uses PyPI, which has
+# no torchvision 0.29.1 wheel for Python 3.15, so the install fails.
 # With an NVIDIA GPU: follow the selector at https://pytorch.org/get-started/locally/
 # instead - same version number, different build.
-torch==2.14.0
+torch==2.15.0
 #
 # torchvision (module 09 onwards): reference definitions of the standard vision architectures,
 # instantiated WITHOUT pretrained weights so nothing is downloaded, and the reference
-# implementations of box IoU and non-maximum suppression. 0.29.0 is the release that
-# requires exactly torch==2.14.0.
-torchvision==0.29.0
+# implementations of box IoU and non-maximum suppression. 0.29.1 is the newest
+# release on the CPU wheel index above (PyPI also has 0.29.2) and accepts torch>=2.14.0.
+torchvision==0.29.1

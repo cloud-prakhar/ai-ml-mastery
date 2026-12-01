@@ -47,7 +47,7 @@ is the difference between a scan and a single computation.
 **9. Tuple keys, not list keys** — dictionary keys must be **hashable**, and hashability requires
 immutability. If a key could change after insertion, its hash would no longer match its bucket and
 the dictionary would silently lose the entry. Tuples cannot change; lists can, so Python refuses
-them outright with `TypeError: unhashable type: 'list'`.
+them outright with `TypeError: cannot use 'list' as a dict key (unhashable type: 'list')`.
 
 **10. Why `def f(items=[])` is dangerous** — the default is evaluated **once, at definition time**,
 so every call that omits the argument shares one list, and mutations accumulate across calls.

@@ -9,6 +9,48 @@ This repository versions **content**, not software, so releases are milestones r
 
 ## [Unreleased]
 
+### Changed — Python 3.14 and 3.15, and the latest dependencies
+- **Python 3.14 is now the minimum**; CI tests 3.14 and 3.15. Support for 3.10–3.13 is dropped: 3.10 is end-of-life,
+  and current NumPy and SciPy need 3.12 or newer. **Rebuild your `.venv`.**
+- Every pin is updated to the latest release that installs on both versions, including NumPy 2.5.5, SciPy 1.18.1,
+  **pandas 3.1.2**, scikit-learn 1.9.1, Matplotlib 3.11.2, **Plotly 7.2.0**, JupyterLab 4.6.6, Notebook 7.6.5,
+  PyTorch 2.15.0, **pytest 9.2.0**, Ruff 0.17.6 and mypy 2.4.1. The old JupyterLab and Notebook pins had 5 known
+  vulnerabilities; `pip-audit` finds none in the new pins. `environment.yml` uses PyYAML 6.0.3, the newest on conda-forge.
+- **torchvision is pinned to 0.29.1, not 0.29.2**, because the CPU wheel index stops there. PyPI has no 0.29.1 wheel for
+  Python 3.15, so every system, including Apple silicon macOS, now installs PyTorch from the CPU index. The PyTorch
+  audit uses `--disable-pip` for the same reason.
+- Module 00 installs Python 3.15 on Ubuntu from deadsnakes, a community package source (tested on Ubuntu 24.04), and
+  tells learners to leave the system `python3` alone. Setup commands use `python3.15`; with 3.14, use `python3.14`, or
+  `make setup PYTHON=python3.14`.
+- **The weekly CI schedule is removed.** The external link check and the blocking dependency audit (job renamed from
+  `scheduled-audit` to `dependency-audit`) run only when CI is started manually. The audit on pushes and pull requests
+  stays advisory.
+- `scripts/check_links.py` retries connection errors once. A server that closes the connection without replying is
+  listed for a manual check instead of failing; DNS errors, refused connections, timeouts and 404s still fail.
+- `README.md`, `ROADMAP.md` and `memory.md` now show which modules are complete. `CLAUDE.md` gains rules for changing pins.
+
+### Fixed — examples and explanations affected by the upgrade
+- With the new versions, 20 of the 527 documented examples changed output or crashed. Each explanation was checked as well
+  as its numbers, along with the quizzes, answers and summaries that repeat them, which CI does not check.
+- Code that relied on old behaviour: text columns are `str`, not `object`, in pandas 3, so a profiler silently found
+  none (module 03) and a schema check rejected valid data (module 03); `AdaBoostClassifier` no longer accepts
+  `algorithm` (module 05); `np.linalg.eig` always returns complex numbers (module 02); a Plotly HTML check was too
+  strict (module 01). **The AdaBoost crash had hidden two more changed results in the same example.**
+- Module 01 now says that chained assignment in pandas 3 shows a `ChainedAssignmentError` warning and leaves the data
+  unchanged, and its traceback was captured again on Python 3.15.
+- **Module 04's count of confident wrong answers was 462 or 463 of 540, depending on the CPU kernel**, because one
+  prediction sits almost on the 0.9 threshold. The example now prints a band (over 80%).
+- Replaced two unreachable references: the Stanford information retrieval book page (module 07) with NIST's *Common
+  Evaluation Measures*, and the ImageNet site (module 04) with the ImageNet challenge paper.
+
+### Verification
+- All 527 examples match on Python 3.14 and 3.15. Tests, dataset checks and Ruff pass on both. The numerical
+  and PyTorch modules were also run under the Prescott kernel, modules 08 and 09 under the ATEN default and
+  MKL-compatible kernels, and the other lessons whose numbers changed under Nehalem, Sandybridge and Haswell. The one
+  difference was module 04's count above; the corrected example matches under all five OpenBLAS settings tested.
+- **Not tested:** real macOS or Windows machines, creating the Conda environment, and Python 3.14+ on Debian. pip
+  resolves the PyTorch pins for Apple silicon on both Python versions; the CPU index has no Intel Mac wheels for them.
+
 ### Added — module 09 Computer Vision, complete (all 6 topics)
 - `09-computer-vision/` authored as real content. Every example verified by `scripts/check_examples.py --strict` and
   checked identical under the generic, MKL-compatible and Prescott CPU kernels; all 16 Mermaid diagrams rendered and

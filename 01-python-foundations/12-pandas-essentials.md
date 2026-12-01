@@ -21,10 +21,10 @@ By the end of this topic you will be able to:
 NaN rules carry over unchanged.
 
 ```bash
-pip install -r requirements.txt      # pandas==2.2.3
+pip install -r requirements.txt      # pandas==3.1.2
 ```
 
-Examples were executed with **pandas 2.2.3** and read files from `datasets/samples/`, so run them
+Examples were executed with **pandas 3.1.2** and read files from `datasets/samples/`, so run them
 from the repository root.
 
 ---
@@ -91,11 +91,11 @@ print(f"\nduplicate rows: {reviews.duplicated().sum()}")
 shape: (62, 5)
 
 dtypes:
-review_id     object
-text          object
-label         object
+review_id        str
+text             str
+label            str
 rating       float64
-source        object
+source           str
 
 missing values per column:
 review_id    0
@@ -106,6 +106,10 @@ source       0
 
 duplicate rows: 2
 ```
+
+**Text columns have the dtype `str`.** Before pandas 3.0 they were `object`, so older code often finds
+text columns with `dtype == object`. On current pandas that check silently finds nothing. Use
+`pd.api.types.is_string_dtype(column)` instead.
 
 ### ⚠️ An integer column with a missing value becomes a float
 
@@ -277,9 +281,10 @@ missing after .loc assignment: 0
 ```
 
 Writing `frame[frame["rating"].isna()]["rating"] = 0` instead is **chained assignment**: the first
-bracket may return a copy, so the write lands on a temporary object and is discarded. pandas used to
-warn about this with `SettingWithCopyWarning`; with Copy-on-Write — the default from pandas 3.0, and
-available in 2.2 — it silently does nothing at all.
+bracket returns a separate object, so the write lands on a temporary and is discarded. From pandas 3.0,
+Copy-on-Write is always on, so this never changes `frame`. pandas shows a `ChainedAssignmentError`
+**warning**: despite its name, it does not stop your program. Older versions used
+`SettingWithCopyWarning`, and the write sometimes worked.
 
 **Always assign through a single `.loc[rows, column]`.**
 
@@ -575,7 +580,8 @@ print(f"2 rows joined to a table with a duplicate key -> {len(careless)} rows")
 try:
     left.merge(duplicated_lookup, on="source", how="left", validate="many_to_one")
 except Exception as error:
-    print(f"validate= catches it: {type(error).__name__}: {error}")
+    # The first line states the problem; pandas then lists the duplicate keys.
+    print(f"validate= catches it: {type(error).__name__}: {str(error).splitlines()[0]}")
 ```
 
 **Output:**
@@ -616,7 +622,7 @@ print(
 **Output:**
 ```
 shape: (240, 4)
-timestamp dtype: datetime64[ns]
+timestamp dtype: datetime64[us]
 range: 2026-03-01 00:00:00 to 2026-03-04 07:00:00
 
 per-sensor summary:
@@ -718,12 +724,12 @@ import pandas as pd
 
 reviews = pd.read_csv("datasets/samples/reviews.csv")
 
-as_object = reviews["source"].memory_usage(deep=True)
+as_text = reviews["source"].memory_usage(deep=True)
 as_category = reviews["source"].astype("category").memory_usage(deep=True)
 
 # The exact byte counts move between interpreter versions - CPython 3.12 shrank
 # the string object header - so report the saving in a band that holds everywhere.
-saving = 1 - as_category / as_object
+saving = 1 - as_category / as_text
 
 print(f"category saves more than {int(saving * 10) * 10}% of the memory")
 print(f"unique values: {reviews['source'].nunique()} out of {len(reviews)} rows")

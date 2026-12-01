@@ -276,7 +276,7 @@ for name in ["reviews.csv", "sensor_readings.csv", "housing.csv"]:
     size = (samples / name).stat().st_size
     numeric = frame.select_dtypes("number").shape[1]
     text_columns = [c for c in frame.columns
-                    if frame[c].dtype == object and frame[c].astype(str).str.contains(" ").any()]
+                    if pd.api.types.is_string_dtype(frame[c]) and frame[c].astype(str).str.contains(" ").any()]
     kind = "tabular + text" if text_columns else "tabular"
     print(f"{name:<24}{kind:<18}{size:>10,}{len(frame):>10}  "
           f"{frame.shape[1]} cols ({numeric} numeric), free text: {text_columns or 'none'}")

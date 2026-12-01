@@ -21,7 +21,7 @@ By the end of this topic you will be able to:
 - [Your First scikit-learn Model](../01-python-foundations/14-your-first-scikit-learn-model.md)
 
 ```bash
-pip install -r requirements.txt      # scikit-learn==1.5.2, numpy==2.1.3
+pip install -r requirements.txt      # scikit-learn==1.9.1, numpy==2.5.5
 ```
 
 ---

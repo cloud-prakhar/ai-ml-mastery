@@ -8,7 +8,7 @@ engineering, and as a production system.
 
 > **Repository status:** 🚧 Under active construction. Phase 1 (blueprint), **Getting Started**,
 > **Python Foundations**, **Mathematics for AI**, **Data Foundations**, **AI Foundations** — the whole
-> Level 0 foundation — plus **Machine Learning**, **Feature Engineering**, **Model Evaluation**, **Deep Learning** and the **Interview Preparation** question banks are complete. Everything else is a defined backlog entry —
+> Level 0 foundation — plus **Machine Learning**, **Feature Engineering**, **Model Evaluation**, **Deep Learning**, **Computer Vision** and the **Interview Preparation** question banks are complete. Everything else is a defined backlog entry —
 > see [`IMPLEMENTATION_TRACKER.md`](IMPLEMENTATION_TRACKER.md) for exactly what exists today.
 > We deliberately publish *no* shallow placeholder content.
 
@@ -37,7 +37,7 @@ git clone https://github.com/<your-username>/ai-ml-mastery.git
 cd ai-ml-mastery
 
 # Create and activate an isolated environment (Linux/macOS/WSL)
-python3 -m venv .venv
+python3.15 -m venv .venv
 source .venv/bin/activate
 
 # Windows PowerShell:  py -m venv .venv ;  .\.venv\Scripts\Activate.ps1
@@ -45,7 +45,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 python scripts/verify_setup.py
 
-# From module 08 onwards, also install PyTorch and torchvision (CPU build; on macOS omit --index-url):
+# From module 08 onwards, also install PyTorch and torchvision (CPU build, same command on every system):
 # pip install -r requirements-dl.txt --index-url https://download.pytorch.org/whl/cpu
 ```
 

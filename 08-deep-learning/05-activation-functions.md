@@ -21,7 +21,7 @@ By the end of this topic you will be able to:
 
 ```bash
 pip install -r requirements.txt
-pip install -r requirements-dl.txt --index-url https://download.pytorch.org/whl/cpu    # macOS: omit --index-url
+pip install -r requirements-dl.txt --index-url https://download.pytorch.org/whl/cpu
 ```
 
 ---

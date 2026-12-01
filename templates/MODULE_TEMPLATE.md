@@ -123,8 +123,8 @@ do not skip arithmetic because it is "obvious".}
 **Dependencies:**
 
 ```
-numpy==2.1.3
-scikit-learn==1.5.2
+numpy==2.5.5
+scikit-learn==1.9.1
 ```
 
 ```python

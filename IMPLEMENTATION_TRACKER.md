@@ -4,7 +4,7 @@ The honest state of this repository. Updated with **every** content change.
 
 **Legend:** ✅ complete · 🚧 in progress · 📋 backlog (scoped, not written) · ⛔ blocked
 
-**Last updated:** 2026-09-19
+**Last updated:** 2026-12-01
 
 ---
 
@@ -22,6 +22,17 @@ The honest state of this repository. Updated with **every** content change.
 **What "📋 backlog" means here:** the module has a `README.md` containing real learning objectives,
 a full planned topic list, prerequisites and a definition of done. It is a specification, not a stub.
 There is deliberately **no shallow filler content** in this repository.
+
+---
+
+## Maintenance
+
+| Date | Work | Status |
+| --- | --- | --- |
+| 2026-12-01 | Python 3.14 and 3.15 with the latest dependencies: all 527 examples rechecked on both versions and under alternative CPU kernels; security audit and external links fixed; weekly CI schedule removed. Details and untested areas: [`CHANGELOG.md`](CHANGELOG.md) | ✅ |
+
+Module notes below record the versions used when each module was written. Current versions are in the
+`requirements*.txt` files.
 
 ---
 
@@ -169,7 +180,7 @@ python scripts/generate_module_readmes.py   # refresh backlog entries (skips aut
 ```
 
 `check_examples.py` is the gate continuous integration runs, and it runs there on **every supported
-interpreter — 3.10, 3.11 and 3.12**. Documented output must be identical on all three, so prefer a
+interpreter — 3.14 and 3.15**. Documented output must be identical on both, so prefer a
 version-independent formulation over one that happens to match whichever interpreter you authored
 on. Locally you only have one; CI is what actually proves it.
 

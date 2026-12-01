@@ -21,7 +21,7 @@ By the end of this topic you will be able to:
 - [Encoding and Validation](../03-data-foundations/04-encoding-and-data-validation.md) — for scaling
 
 ```bash
-pip install -r requirements.txt      # scikit-learn==1.5.2, numpy==2.1.3
+pip install -r requirements.txt      # scikit-learn==1.9.1, numpy==2.5.5
 ```
 
 ---

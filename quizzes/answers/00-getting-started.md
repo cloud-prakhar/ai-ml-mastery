@@ -67,7 +67,7 @@ self-contained and correctly ordered.
 
 **10. Why pin versions?**
 `numpy` means "whatever the latest version is on the day someone installs this" — which changes,
-and which introduces behaviour differences. `numpy==2.1.3` means the same code runs the same way in
+and which introduces behaviour differences. `numpy==2.5.5` means the same code runs the same way in
 a year. In machine learning this matters more than in most software, because a library change can
 alter numerical results without raising a single error, and you will not notice.
 

@@ -20,7 +20,7 @@ By the end of this topic you will be able to:
 - [Topic 7: ROC and Probability Metrics](07-roc-pr-and-probability-metrics.md) — ranking versus calibration
 
 ```bash
-pip install -r requirements.txt      # scikit-learn==1.5.2, numpy==2.1.3
+pip install -r requirements.txt      # scikit-learn==1.9.1, numpy==2.5.5
 ```
 
 ---
@@ -310,7 +310,7 @@ and confirm with online tests.
 ## 📚 Official References
 
 - [scikit-learn: ndcg_score — scikit-learn developers](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.ndcg_score.html) — verified 2026-09-18
-- [Introduction to Information Retrieval, evaluation of ranked retrieval results — Manning, Raghavan and Schütze, Cambridge University Press](https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html) — verified 2026-09-18; free online edition
+- [Common Evaluation Measures, TREC 2007 proceedings — National Institute of Standards and Technology (NIST)](https://trec.nist.gov/pubs/trec16/appendices/measures.pdf) — verified 2026-12-01; PDF covering precision, recall, average precision and bpref
 
 ---
 

@@ -22,7 +22,7 @@ By the end of this topic you will be able to:
 - [Gradient Descent](../02-mathematics-for-ai/05-gradient-descent-and-backpropagation.md) — linear regression was fitted by hand there
 
 ```bash
-pip install -r requirements.txt      # scikit-learn==1.5.2, pandas==2.2.3, numpy==2.1.3
+pip install -r requirements.txt      # scikit-learn==1.9.1, pandas==3.1.2, numpy==2.5.5
 ```
 
 Run the examples from the repository root — the first one reads `datasets/samples/housing.csv`.

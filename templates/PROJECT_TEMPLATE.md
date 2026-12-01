@@ -48,7 +48,7 @@ flowchart TD
 
 **Modules:** [NN Module](../../NN-module/README.md), [NN Module](../../NN-module/README.md)
 
-**Tools:** Python 3.10+, {…}
+**Tools:** Python 3.14+, {…}
 
 **Accounts/keys:** {…} — see [`.env.example`](../../.env.example). Never commit real values.
 
@@ -72,7 +72,7 @@ If it is synthetic, say so.}
 ```bash
 cd projects/{tier}/{project-name}
 
-python3 -m venv .venv
+python3.15 -m venv .venv
 source .venv/bin/activate          # Windows: .\.venv\Scripts\Activate.ps1
 
 pip install -r requirements.txt

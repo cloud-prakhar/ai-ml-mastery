@@ -20,7 +20,7 @@ By the end of this topic you will be able to:
 [Topic 12: pandas Essentials](12-pandas-essentials.md)
 
 ```bash
-pip install -r requirements.txt      # matplotlib==3.9.2, seaborn==0.13.2, plotly==5.24.1
+pip install -r requirements.txt      # matplotlib==3.11.2, seaborn==0.13.2, plotly==7.2.0
 ```
 
 ### 🧪 How these examples are verified
@@ -476,7 +476,7 @@ figure = px.scatter(
 html = figure.to_html(include_plotlyjs=False, full_html=False)
 print(f"traces:        {len(figure.data)}")
 print(f"x axis title:  {figure.layout.xaxis.title.text!r}")
-print(f"renders html:  {html.startswith('<div>')}")
+print(f"renders html:  {html.startswith('<div')}")
 ```
 
 **Output:**

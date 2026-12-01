@@ -24,7 +24,7 @@ By the end of this topic you will be able to:
   [6](06-feature-selection-and-importance.md) of this module — each showed one engineering leak
 
 ```bash
-pip install -r requirements.txt      # scikit-learn==1.5.2, pandas==2.2.3, numpy==2.1.3
+pip install -r requirements.txt      # scikit-learn==1.9.1, pandas==3.1.2, numpy==2.5.5
 ```
 
 ---
@@ -38,7 +38,7 @@ produced four:
 
 | Leak | Where it came from | What it did |
 | --- | --- | --- |
-| Target encoding with in-sample means | [Topic 3](03-encoding-categorical-features.md) | A noise ID dropped test AUC from 0.734 to 0.554 |
+| Target encoding with in-sample means | [Topic 3](03-encoding-categorical-features.md) | A noise ID dropped test AUC from 0.733 to 0.563 |
 | `TargetEncoder.fit().transform()` | [Topic 3](03-encoding-categorical-features.md) | The same leak, from a correct-looking API call |
 | A rolling window that includes today | [Topic 4](04-crosses-polynomial-and-date-time-features.md) | Backtest error 37% too low, undetected by the split |
 | Selection before cross-validation | [Topic 6](06-feature-selection-and-importance.md) | Pure noise scored 87% |
@@ -304,8 +304,8 @@ for column in training.columns:
 
 **Output:**
 ```
-adversarial AUC, training vs next month:     0.505
-adversarial AUC, training vs after release:  0.964
+adversarial AUC, training vs next month:     0.507
+adversarial AUC, training vs after release:  0.965
 
 PSI per feature         next month  after release
 age                          0.008          0.004
@@ -314,7 +314,7 @@ sessions_per_week            0.002          0.005
 pages_per_session            0.007          6.190
 ```
 
-**Next month looked like training: adversarial AUC 0.505**, every PSI under 0.01. **After the app release, a
+**Next month looked like training: adversarial AUC 0.507**, every PSI under 0.01. **After the app release, a
 classifier told the two apart 96% of the time** — and PSI pinned it on one feature, `pages_per_session`, at
 6.19. Nothing about customers changed; the *definition* of a page did. The model would have kept predicting,
 confidently, from a feature whose meaning had shifted.
@@ -470,7 +470,7 @@ Label training rows 0 and evaluation or production rows 1, and train a classifie
 near 0.5 means the two are indistinguishable; a high AUC means their distributions differ, and the classifier's
 important features show where. It detects distribution shift and split problems, including multivariate shifts
 that per-feature statistics miss. In the example, an app release changed how pages were counted: adversarial
-AUC rose from 0.505 to 0.964, and PSI located the change in one feature.
+AUC rose from 0.507 to 0.965, and PSI located the change in one feature.
 </details>
 
 <details>

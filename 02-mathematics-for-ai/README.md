@@ -26,7 +26,7 @@ By the end of this module you will be able to:
 [NumPy](../01-python-foundations/11-numpy-essentials.md). Every example here is NumPy code.
 
 ```bash
-pip install -r requirements.txt      # numpy==2.1.3, scipy==1.14.1, scikit-learn==1.5.2
+pip install -r requirements.txt      # numpy==2.5.5, scipy==1.18.1, scikit-learn==1.9.1
 ```
 
 Run the examples from the repository root; several read `datasets/samples/housing.csv`.

@@ -329,7 +329,7 @@ import json
 import pandas as pd
 
 EXPECTED_SCHEMA = {
-    "property_id": {"dtype": "object", "unique": True, "nullable": False},
+    "property_id": {"dtype": "str", "unique": True, "nullable": False},
     "area_sqm": {"dtype": "float64", "min": 20.0, "max": 500.0, "nullable": False},
     "bedrooms": {"dtype": "int64", "min": 1, "max": 10, "nullable": False},
     "age_years": {"dtype": "int64", "min": 0, "max": 200, "nullable": False},
@@ -521,7 +521,7 @@ print(f"categories learned: {list(encoder.categories_[0])}")
 print(f"columns after drop_first: {len(encoder.get_feature_names_out(categorical))}")
 print(f"feature names: {list(encoder.get_feature_names_out(categorical))}")
 print()
-print(f"scaler saw {scaler.n_samples_seen_} samples; training set has {len(X_train)}")
+print(f"scaler saw {int(scaler.n_samples_seen_)} samples; training set has {len(X_train)}")
 print(f"no test data reached the preprocessing: {scaler.n_samples_seen_ == len(X_train)}")
 print()
 print(f"MAE: {mean_absolute_error(y_test, predictions):.2f} thousand")

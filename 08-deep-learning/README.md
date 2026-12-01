@@ -39,11 +39,10 @@ PyTorch is installed separately from the core requirements, so learners on modul
 
 ```bash
 pip install -r requirements.txt
-pip install -r requirements-dl.txt --index-url https://download.pytorch.org/whl/cpu    # Linux and Windows
-pip install -r requirements-dl.txt                                                      # macOS
+pip install -r requirements-dl.txt --index-url https://download.pytorch.org/whl/cpu    # Linux, Windows and Apple silicon macOS
 ```
 
-`requirements-dl.txt` pins `torch==2.14.0`. The CPU index avoids several gigabytes of GPU libraries — every example in
+`requirements-dl.txt` pins `torch==2.15.0`. The CPU index avoids several gigabytes of GPU libraries — every example in
 this module runs on a CPU in seconds. With an NVIDIA GPU, use the selector on the
 [PyTorch installation page](https://pytorch.org/get-started/locally/) for the same version.
 

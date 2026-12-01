@@ -21,7 +21,7 @@ By the end of this topic you will be able to:
   boosting is gradient descent in the space of functions
 
 ```bash
-pip install -r requirements.txt      # scikit-learn==1.5.2, numpy==2.1.3
+pip install -r requirements.txt      # scikit-learn==1.9.1, numpy==2.5.5
 ```
 
 XGBoost, LightGBM and CatBoost are **not** installed by this repository's requirements; see section 6.
@@ -157,25 +157,25 @@ learning rate 0.1: test log loss by number of trees
     1 trees: 0.6537
    10 trees: 0.4671
    50 trees: 0.3327
-  100 trees: 0.3063
-  200 trees: 0.2854
+  100 trees: 0.3069
+  200 trees: 0.2852
 
 learning rate  best round  best loss  loss at 200
-          1.0           8     0.3319       0.7317
-          0.3         143     0.2749       0.2805
-          0.1         198     0.2848       0.2854
+          1.0           8     0.3319       0.7286
+          0.3         143     0.2751       0.2807
+          0.1         198     0.2847       0.2852
          0.02         200     0.3410       0.3410
 ```
 
 **The first table is boosting working.** A single depth-3 tree gives a loss of 0.6537 — barely better than a
-coin, whose log loss is 0.693. Each tree corrects some of what remains, and 200 trees reach 0.2854.
+coin, whose log loss is 0.693. Each tree corrects some of what remains, and 200 trees reach 0.2852.
 
 **The second table is the trade-off you will tune on every boosted model.**
 
-- **Learning rate 1.0 reaches its best loss after just 8 trees — then gets far worse**, ending at 0.7317,
+- **Learning rate 1.0 reaches its best loss after just 8 trees — then gets far worse**, ending at 0.7286,
   *worse than a coin*. Each tree takes the full correction, so the model quickly starts fitting noise,
   including the 5% of flipped labels, and becomes confidently wrong.
-- **0.3 is best here**: 0.2749 at round 143, and only slightly worse by round 200.
+- **0.3 is best here**: 0.2751 at round 143, and only slightly worse by round 200.
 - **0.1 is still improving at round 198.** It has not finished; with more trees it would likely match or beat 0.3.
 - **0.02 is nowhere near done** at 200 trees.
 
@@ -199,7 +199,7 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_
 
 print("test accuracy")
 for name, model in [
-    ("AdaBoost, 200 stumps", AdaBoostClassifier(n_estimators=200, algorithm="SAMME", random_state=0)),
+    ("AdaBoost, 200 stumps", AdaBoostClassifier(n_estimators=200, random_state=0)),
     ("random forest, 200", RandomForestClassifier(n_estimators=200, random_state=0)),
     ("gradient boosting, 200", GradientBoostingClassifier(n_estimators=200, random_state=0)),
     ("hist gradient boosting", HistGradientBoostingClassifier(random_state=0)),
@@ -219,9 +219,9 @@ test accuracy
   AdaBoost, 200 stumps     0.848
   random forest, 200       0.903
   gradient boosting, 200   0.893
-  hist gradient boosting   0.915
+  hist gradient boosting   0.920
 
-early stopping: asked for up to 1000 rounds, stopped after 62, test accuracy 0.893
+early stopping: asked for up to 1000 rounds, stopped after 50, test accuracy 0.893
 ```
 
 **AdaBoost with stumps is clearly weakest**, at 0.848. One-split trees cannot capture interactions between
@@ -235,8 +235,8 @@ value. This is the technique LightGBM popularised, and scikit-learn's documentat
 `GradientBoostingClassifier` for datasets beyond roughly ten thousand rows. It also handles missing values
 natively and supports categorical features directly.
 
-**The honest result is the last line.** Early stopping chose 62 rounds — and scored **0.893, below the
-default model's 0.915**. It is not broken. To decide when to stop, it holds out 15% of the training data,
+**The honest result is the last line.** Early stopping chose 50 rounds — and scored **0.893, below the
+default model's 0.920**. It is not broken. To decide when to stop, it holds out 15% of the training data,
 so the model trains on less, and on 1,400 rows a 210-row validation set is noisy enough to stop too early.
 **Early stopping shines on large datasets and slow learning rates, where it saves many rounds**; on small
 data, cross-validating the number of rounds is often better. Always compare against the model without it.

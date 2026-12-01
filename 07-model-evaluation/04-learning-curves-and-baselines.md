@@ -21,7 +21,7 @@ By the end of this topic you will be able to:
 - [Boosting](../05-machine-learning/06-boosting.md) — early stopping, shown there with its costs
 
 ```bash
-pip install -r requirements.txt      # scikit-learn==1.5.2, numpy==2.1.3
+pip install -r requirements.txt      # scikit-learn==1.9.1, numpy==2.5.5
 ```
 
 ---
@@ -237,7 +237,7 @@ predict the mean                    -0.001
 linear, body mass index only         0.333
 linear, all 10 features              0.489
 random forest                        0.419
-histogram gradient boosting          0.390
+histogram gradient boosting          0.398
 ```
 
 R², the coefficient of determination, is 0 for predicting the mean and 1 for perfect predictions
@@ -247,7 +247,7 @@ R², the coefficient of determination, is 0 for predicting the mean and 1 for pe
 variance than they had signal to exploit. **A single feature, body mass index, captured two-thirds of the best
 model's R²** — worth knowing if data collection is costly or the model must be explained to a clinician.
 
-**Without the ladder, "boosting scored 0.39" sounds like a result.** With it, the result is that boosting is the
+**Without the ladder, "boosting scored 0.40" sounds like a result.** With it, the result is that boosting is the
 wrong tool for this dataset. Always put the simple rungs in the table.
 
 ---

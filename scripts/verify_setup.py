@@ -21,7 +21,7 @@ import shutil
 import subprocess
 import sys
 
-MIN_PYTHON = (3, 10)
+MIN_PYTHON = (3, 14)
 
 # Packages from requirements.txt that modules 00-07 rely on.
 # (import name, pip name, why the learner needs it)
@@ -72,7 +72,7 @@ def check_python_version() -> bool:
         """
 Install a newer Python from https://www.python.org/downloads/
 Then create a fresh virtual environment with it:
-    python3.11 -m venv .venv
+    python3.15 -m venv .venv
 """,
     )
     return False
@@ -95,7 +95,7 @@ This usually works, but it is how people end up with conflicting package version
 and the classic 'I installed it but Python cannot find it' problem.
 
 Create one:
-    python3 -m venv .venv
+    python3.15 -m venv .venv
     source .venv/bin/activate          # macOS / Linux / WSL
     .\\.venv\\Scripts\\Activate.ps1       # Windows PowerShell
 

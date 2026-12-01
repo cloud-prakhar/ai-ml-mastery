@@ -42,11 +42,10 @@ This module uses PyTorch and **torchvision**, both pinned in `requirements-dl.tx
 
 ```bash
 pip install -r requirements.txt
-pip install -r requirements-dl.txt --index-url https://download.pytorch.org/whl/cpu    # Linux and Windows
-pip install -r requirements-dl.txt                                                      # macOS
+pip install -r requirements-dl.txt --index-url https://download.pytorch.org/whl/cpu    # Linux, Windows and Apple silicon macOS
 ```
 
-`torchvision==0.29.0` is the release built for `torch==2.14.0`. It is used for the reference implementations of box
+`torchvision==0.29.1` is the newest release on the CPU wheel index and works with `torch==2.15.0`. It is used for the reference implementations of box
 IoU and non-maximum suppression, and for the standard architectures — **built without pretrained weights, so nothing
 is downloaded**. Parameter and compute counts use PyTorch's *meta device*, which tracks shapes without doing any
 arithmetic. Published accuracy figures are read from torchvision's weight metadata.

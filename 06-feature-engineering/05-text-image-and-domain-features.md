@@ -21,7 +21,7 @@ By the end of this topic you will be able to:
 - [Classification](../05-machine-learning/04-classification.md) — logistic regression
 
 ```bash
-pip install -r requirements.txt      # scikit-learn==1.5.2, pandas==2.2.3, numpy==2.1.3
+pip install -r requirements.txt      # scikit-learn==1.9.1, pandas==3.1.2, numpy==2.5.5
 ```
 
 Run the examples from the repository root — one reads `datasets/samples/`.
@@ -342,8 +342,8 @@ for name, X in feature_sets.items():
 **Output:**
 ```
 5-fold R2                     linear  boosting  boosting, 200 rows
-latitude, longitude, area      0.161     0.914               0.798
-area, distance                 0.682     0.930               0.865
+latitude, longitude, area      0.161     0.916               0.798
+area, distance                 0.682     0.929               0.865
 area x exp(-distance / 6)      0.946     0.933               0.841
 ```
 
@@ -352,8 +352,8 @@ area x exp(-distance / 6)      0.946     0.933               0.841
 1. **On raw coordinates, the linear model is nearly useless** (0.161). Price falls with distance in every
    direction; no straight line in latitude and longitude describes a hill. The distance feature more than
    quadruples its score.
-2. **Boosting found the geography itself** from 1,500 rows (0.914) — trees can carve out a region around the
-   centre. The distance feature still helped it, and **helped four times as much with 200 rows** (0.798 to
+2. **Boosting found the geography itself** from 1,500 rows (0.916) — trees can carve out a region around the
+   centre. The distance feature still helped it, and **helped about five times as much with 200 rows** (0.798 to
    0.865) as with 1,500. **Domain features matter most when data is scarce.**
 3. **The last row is the exact formula the data was generated from** — a luxury you never have in practice. It
    lets a one-feature linear model beat boosting. Real domain knowledge gets you partway there; the closer your

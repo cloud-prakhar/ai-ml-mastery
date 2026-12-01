@@ -8,7 +8,7 @@ Internal links are checked by resolving the path against the file that contains
 them. Broken navigation is the fastest way to lose a learner, so this runs in CI.
 
 External links are checked only when ``--external`` is passed, because network
-checks are slow and flaky. CI runs them on a schedule rather than on every push,
+checks are slow and flaky. CI runs them only when started manually, not on every push,
 so a rate-limited documentation host cannot block a typo fix.
 
 Exit code 0 if everything passes, 1 otherwise.
@@ -18,8 +18,10 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import http.client
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -51,8 +53,16 @@ INLINE_CODE = re.compile(r"`[^`\n]*`")
 # separately instead of failing the build on them.
 SOFT_FAIL_CODES = {403, 429, 503}
 
+# Some hosts refuse automated clients by closing the connection without sending any
+# HTTP response, while serving the same page to other clients. Like a 403, that does
+# not show the page is gone, so it is reported for a manual check. DNS failures,
+# refused connections and timeouts are still hard failures.
+CLOSED_WITHOUT_RESPONSE = "CLOSED"
+
 USER_AGENT = "Mozilla/5.0 (compatible; ai-ml-mastery-link-check/1.0)"
 REQUEST_TIMEOUT_SECONDS = 25
+CONNECTION_ATTEMPTS = 2  # one retry, so a brief network failure is not a dead link
+RETRY_DELAY_SECONDS = 2
 
 
 def markdown_files() -> list[Path]:
@@ -125,15 +135,26 @@ def collect_links() -> tuple[list[tuple[Path, str, str]], set[str], int]:
 
 
 def check_url(url: str) -> tuple[str, int | str]:
-    """Fetch a URL and return its status. Returns the code, or an error string."""
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT}, method="GET")
-    try:
-        with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
-            return url, response.status
-    except urllib.error.HTTPError as exc:
-        return url, exc.code
-    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
-        return url, f"ERROR: {type(exc).__name__}"
+    """Fetch a URL and return its status code, or a string describing the failure.
+
+    Connection errors are retried once. An HTTP status is a real answer, so it is not.
+    """
+    status: int | str = "ERROR: not attempted"
+    for attempt in range(CONNECTION_ATTEMPTS):
+        if attempt:
+            time.sleep(RETRY_DELAY_SECONDS)
+        try:
+            request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT}, method="GET")
+            with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+                return url, response.status
+        except urllib.error.HTTPError as exc:
+            return url, exc.code
+        except http.client.RemoteDisconnected:
+            # Must come before OSError: RemoteDisconnected is a subclass of it.
+            status = CLOSED_WITHOUT_RESPONSE
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
+            status = f"ERROR: {type(exc).__name__}"
+    return url, status
 
 
 def check_external(urls: set[str]) -> int:
@@ -147,13 +168,13 @@ def check_external(urls: set[str]) -> int:
         for url, status in pool.map(check_url, sorted(urls)):
             if isinstance(status, int) and 200 <= status < 400:
                 continue
-            if status in SOFT_FAIL_CODES:
+            if status in SOFT_FAIL_CODES or status == CLOSED_WITHOUT_RESPONSE:
                 blocked.append((url, status))
             else:
                 dead.append((url, status))
 
     if blocked:
-        print(f"  Rate-limited or bot-blocked ({len(blocked)}) - not treated as failures:")
+        print(f"  Rate-limited or possibly bot-blocked ({len(blocked)}) - check these by hand:")
         for url, status in blocked:
             print(f"    {status}  {url}")
         print()

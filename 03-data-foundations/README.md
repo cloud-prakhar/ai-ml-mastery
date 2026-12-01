@@ -30,7 +30,7 @@ By the end of this module you will be able to:
 [02 Mathematics for AI](../02-mathematics-for-ai/README.md), but you can read them without it.
 
 ```bash
-pip install -r requirements.txt      # pandas==2.2.3, numpy==2.1.3, scikit-learn==1.5.2
+pip install -r requirements.txt      # pandas==3.1.2, numpy==2.5.5, scikit-learn==1.9.1
 ```
 
 Run the examples from the repository root — most read files from `datasets/samples/`.

@@ -22,10 +22,10 @@ Topics [11](11-numpy-essentials.md), [12](12-pandas-essentials.md) and
 [13](13-visualisation.md).
 
 ```bash
-pip install -r requirements.txt      # scikit-learn==1.5.2
+pip install -r requirements.txt      # scikit-learn==1.9.1
 ```
 
-Examples were executed with **scikit-learn 1.5.2** and read from `datasets/samples/`, so run them
+Examples were executed with **scikit-learn 1.9.1** and read from `datasets/samples/`, so run them
 from the repository root.
 
 > **This is the mechanics, not the theory.** Why gradient descent converges, what a loss surface
@@ -271,7 +271,7 @@ print(f"R2:    {r2_score(y_test, predictions):.4f}")
 print(f"MAE:   {mean_absolute_error(y_test, predictions):.2f} thousand")
 
 scaler = pipeline.named_steps["scale"]
-print(f"\nscaler learned means from {scaler.n_samples_seen_} samples")
+print(f"\nscaler learned means from {int(scaler.n_samples_seen_)} samples")
 print(f"training samples:            {len(X_train)}")
 print(f"test set never seen by the scaler: {scaler.n_samples_seen_ == len(X_train)}")
 ```

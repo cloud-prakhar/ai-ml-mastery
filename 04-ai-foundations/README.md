@@ -32,7 +32,7 @@ written any yet, read the outputs and explanations, which carry the lessons on t
 to the code after [01 Python Foundations](../01-python-foundations/README.md).
 
 ```bash
-pip install -r requirements.txt      # scikit-learn==1.5.2, numpy==2.1.3
+pip install -r requirements.txt      # scikit-learn==1.9.1, numpy==2.5.5
 ```
 
 ---

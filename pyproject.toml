@@ -3,7 +3,7 @@ name = "ai-ml-mastery"
 version = "0.1.0"
 description = "A complete beginner-to-production AI and Machine Learning learning repository"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.14"
 license = { file = "LICENSE" }
 keywords = ["ai", "machine-learning", "deep-learning", "llm", "rag", "mlops", "education"]
 
@@ -13,7 +13,7 @@ keywords = ["ai", "machine-learning", "deep-learning", "llm", "rag", "mlops", "e
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py314"
 
 [tool.ruff.lint]
 # Beginner-friendly but real: correctness, imports, bugbears, comprehensions, simplification.
@@ -40,7 +40,7 @@ markers = [
 ]
 
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.14"
 warn_return_any = true
 warn_unused_configs = true
 ignore_missing_imports = true

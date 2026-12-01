@@ -201,6 +201,9 @@ ordinary = np.array([1.0, 1.0])
 print(f"ordinary vector {ordinary} -> {A @ ordinary}   (direction changed)")
 
 eigenvalues, eigenvectors = np.linalg.eig(A)
+# eig always returns complex numbers. Check the imaginary parts before dropping them.
+assert np.all(eigenvalues.imag == 0) and np.all(eigenvectors.imag == 0)
+eigenvalues, eigenvectors = eigenvalues.real, eigenvectors.real
 print()
 for i in range(len(eigenvalues)):
     v = eigenvectors[:, i]
@@ -219,6 +222,11 @@ eigenvector [-0.7071  0.7071] -> [-1.4142  1.4142]
 ```
 
 **The eigenvector comes back pointing the same way, just scaled.** That is the entire definition.
+
+**Why the check before `.real`?** Some real matrices, such as rotations, have complex eigenvalues, so
+current NumPy always returns complex numbers from `eig`. Here every imaginary part is zero. Dropping
+non-zero ones would silently give the wrong answer. For symmetric matrices, including covariance
+matrices, use `np.linalg.eigh`, which always returns real eigenvalues.
 
 ### ⚙️ Why anyone cares
 

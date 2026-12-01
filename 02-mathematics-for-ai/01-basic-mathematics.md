@@ -20,7 +20,7 @@ By the end of this topic you will be able to:
 [NumPy](../01-python-foundations/11-numpy-essentials.md).
 
 ```bash
-pip install -r requirements.txt      # numpy==2.1.3
+pip install -r requirements.txt      # numpy==2.5.5
 ```
 
 ---
